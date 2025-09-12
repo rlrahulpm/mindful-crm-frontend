@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { organizationService } from '../services/organizationService';
-import { Organization, CreateOrganizationRequest, UpdateOrganizationRequest } from '../types';
+import { Organization, CreateOrganizationRequest } from '../types';
 
 interface Props {
   organizations: Organization[];

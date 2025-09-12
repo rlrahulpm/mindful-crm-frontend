@@ -1,5 +1,5 @@
 import api from './api';
-import { User, CreateUserRequest, UpdateUserRequest } from '../types';
+import { User } from '../types';
 
 export const userService = {
   async getUsersByOrganization(organizationId: number): Promise<User[]> {

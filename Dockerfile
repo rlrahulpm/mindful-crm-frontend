@@ -5,16 +5,23 @@ FROM node:18-alpine AS builder
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY package.json package-lock.json* ./
 
-# Install dependencies
-RUN npm ci --only=production
+# Install all dependencies (including devDependencies for build)
+RUN npm ci --silent && npm cache clean --force
 
 # Copy source code
 COPY . .
 
-# Build the application for production
+# Build the application for production with optimizations
+ARG REACT_APP_API_URL
+ARG REACT_APP_ENV=production
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
+ENV REACT_APP_ENV=$REACT_APP_ENV
 ENV NODE_ENV=production
+ENV GENERATE_SOURCEMAP=false
+ENV REACT_APP_ENABLE_DEBUG=false
+
 RUN npm run build
 
 # Production stage with nginx

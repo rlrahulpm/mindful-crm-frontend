@@ -1,0 +1,7 @@
+# SPA redirect rules for production
+# Redirect all routes to index.html for client-side routing
+/*    /index.html   200
+
+# Security redirects
+http://mindful-crm.com/*    https://mindful-crm.com/:splat    301!
+www.mindful-crm.com/*       https://mindful-crm.com/:splat    301!

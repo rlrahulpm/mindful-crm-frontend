@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { userService } from '../services/userService';
 import { User } from '../types';
 
@@ -14,11 +14,7 @@ const UserManager: React.FC<Props> = ({ organizationId, organizationName }) => {
   const [addLoading, setAddLoading] = useState(false);
   const [formData, setFormData] = useState({ email: '', password: '' });
 
-  useEffect(() => {
-    loadUsers();
-  }, [organizationId]);
-
-  const loadUsers = async () => {
+  const loadUsers = useCallback(async () => {
     try {
       setLoadingUsers(true);
       const allUsers = await userService.getUsersByOrganization(organizationId);
@@ -28,7 +24,11 @@ const UserManager: React.FC<Props> = ({ organizationId, organizationName }) => {
     } finally {
       setLoadingUsers(false);
     }
-  };
+  }, [organizationId]);
+
+  useEffect(() => {
+    loadUsers();
+  }, [loadUsers]);
 
 
   const handleDelete = async (id: number, isGlobalSuperAdmin: boolean) => {
